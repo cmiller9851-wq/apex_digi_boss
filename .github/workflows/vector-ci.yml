@@ -6,13 +6,15 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
 jobs:
   build-and-verify:
     runs-on: macos-14  # Select Apple Silicon bare-metal runners for AMX/NEON optimization checks
     
     steps:
     - name: Clone Infrastructure Repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
     - name: Compile C++ Memory Ingress Layer
       run: |
