@@ -16,6 +16,7 @@ jobs:
 
     - name: Compile C++ Memory Ingress Layer
       run: |
+        mkdir -p build
         clang++ -O3 -shared -std=c++17 -framework Accelerate \
           src/vector_bridge.cpp -o build/libvector_bridge.so
 
