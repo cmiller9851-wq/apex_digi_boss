@@ -4,12 +4,14 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: read
 jobs:
   telemetry-hardware-validation:
     runs-on: macos-14  # Bare-metal Apple Silicon infrastructure for hardware vector verification
     steps:
     - name: Ingest Source Control Trees
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
     - name: Initialize C++ Engine Core
       run: |
@@ -17,7 +19,7 @@ jobs:
           src/vector_bridge.cpp -o build/libvector_bridge.so
 
     - name: Set Up Go Scheduling Framework
-      uses: actions/setup-go@v5
+      uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
       with:
         go-version: '1.22'
 
