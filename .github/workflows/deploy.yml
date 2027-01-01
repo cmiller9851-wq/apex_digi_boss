@@ -14,7 +14,7 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-
+    
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       ENV_HMAC_SIGNING_KEY: ${{ secrets.ENV_HMAC_SIGNING_KEY }}
